@@ -1,0 +1,198 @@
+/* ── Theme tokens ─────────────────────────────────────────── */
+:root {
+  --bg:           #0f0f1a;
+  --card-bg:      #1a1a2e;
+  --card-border:  #2a2a40;
+  --accent:       #e94560;
+  --muted-bg:     #2a2a3e;
+  --text:         #ccc;
+  --text-bright:  #fff;
+  --text-dim:     #666;
+}
+
+/* ── Reset ────────────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Layout ───────────────────────────────────────────────── */
+body {
+  font-family: 'Malgun Gothic', 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 680px;
+  text-align: center;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+h1 {
+  font-size: 2rem;
+  color: var(--text-bright);
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  margin-bottom: 48px;
+}
+
+/* ── Title Cards ──────────────────────────────────────────── */
+.titles-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.title-card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--card-border);
+  border-radius: 14px;
+  padding: 28px 20px;
+  width: 230px;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.25s;
+}
+
+.title-card:hover {
+  border-color: var(--accent);
+}
+
+.card-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.card-title {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-bright);
+  line-height: 1.3;
+}
+
+/* pop-in animation when a new title appears */
+.card-title.pop {
+  animation: pop 0.35s ease;
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.85); opacity: 0.3; }
+  60%  { transform: scale(1.08); }
+  100% { transform: scale(1);    opacity: 1; }
+}
+
+.vs {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--accent);
+  user-select: none;
+}
+
+/* ── Stopwatch ────────────────────────────────────────────── */
+.stopwatch {
+  margin-bottom: 40px;
+}
+
+.stopwatch-display {
+  font-family: 'Courier New', monospace;
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: var(--text-bright);
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stopwatch-btns {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.btn {
+  border: none;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 9px 22px;
+  transition: filter 0.2s, transform 0.1s;
+}
+
+.btn:active { transform: scale(0.94); }
+.btn:hover  { filter: brightness(1.15); }
+
+/* stopwatch start / stop */
+.btn-sw-start {
+  background: var(--accent);
+  color: var(--text-bright);
+}
+
+.btn-sw-start.running {
+  background: #f0a500; /* amber while running */
+}
+
+/* stopwatch reset */
+.btn-sw-reset {
+  background: var(--muted-bg);
+  color: #999;
+}
+
+/* ── Action Row (Reroll / Reset) ──────────────────────────── */
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.btn-reroll {
+  background: var(--accent);
+  color: var(--text-bright);
+  padding: 12px 32px;
+  font-size: 1rem;
+}
+
+.btn-reset {
+  background: var(--muted-bg);
+  color: #777;
+  padding: 12px 24px;
+  font-size: 1rem;
+  border: 1.5px solid var(--card-border);
+}
+
+.btn-reset:hover {
+  color: var(--text-bright);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 520px) {
+  .titles-row        { flex-direction: column; gap: 10px; }
+  .title-card        { width: 100%; }
+  .vs                { display: none; }
+  .stopwatch-display { font-size: 2.4rem; }
+}

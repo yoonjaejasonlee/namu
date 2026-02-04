@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나무 타이틀 챌린지</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>나무 타이틀 챌린지</h1>
+    <p class="subtitle">나무위키 페이지 두 개를 랜덤으로 선택합니다</p>
+
+    <!-- Two random title cards -->
+    <div class="titles-row">
+      <div class="title-card">
+        <span class="card-label">A</span>
+        <span class="card-title" id="title-a">—</span>
+      </div>
+      <span class="vs">VS</span>
+      <div class="title-card">
+        <span class="card-label">B</span>
+        <span class="card-title" id="title-b">—</span>
+      </div>
+    </div>
+
+    <!-- Stopwatch -->
+    <div class="stopwatch">
+      <div class="stopwatch-display" id="stopwatch">00:00.00</div>
+      <div class="stopwatch-btns">
+        <button class="btn btn-sw-start" id="btn-start-stop">시작</button>
+        <button class="btn btn-sw-reset" id="btn-reset-stopwatch">초기화</button>
+      </div>
+    </div>
+
+    <!-- Reroll / Reset -->
+    <div class="actions">
+      <button class="btn btn-reroll" id="btn-reroll">다시 돌리기</button>
+      <button class="btn btn-reset"  id="btn-reset">리셋</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
