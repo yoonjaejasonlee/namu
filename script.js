@@ -5,18 +5,15 @@ const btnStartStop    = document.getElementById('btn-start-stop');
 
 let wordBank = [];
 
-// ─── Stopwatch state ─────────────────────────────────────────
 let isRunning    = false;
-let startTime    = 0;        // performance.now() reference (adjusted for pauses)
-let elapsedTime  = 0;        // accumulated ms across pause/resume cycles
+let startTime    = 0;   
+let elapsedTime  = 0;    
 let intervalId   = null;
 
-// ─── Word Bank ───────────────────────────────────────────────
 async function loadWordBank() {
   try {
     const res  = await fetch('./wordbank.json');
     wordBank   = await res.json();
-    pickTitles();             // show first pair immediately
   } catch (err) {
     titleAEl.textContent = '로드 실패';
     titleBEl.textContent = '─';
@@ -24,9 +21,7 @@ async function loadWordBank() {
   }
 }
 
-/**
- * Pick two distinct titles and animate them in.
- */
+
 function pickTitles() {
   if (wordBank.length < 2) return;
 
@@ -34,10 +29,9 @@ function pickTitles() {
   let   b;
   do { b = Math.floor(Math.random() * wordBank.length); } while (b === a);
 
-  // restart pop animation (force reflow between remove → add)
   titleAEl.classList.remove('pop');
   titleBEl.classList.remove('pop');
-  void titleAEl.offsetWidth;          // trigger reflow
+  void titleAEl.offsetWidth;  
   titleAEl.classList.add('pop');
   titleBEl.classList.add('pop');
 
@@ -45,7 +39,7 @@ function pickTitles() {
   titleBEl.textContent = wordBank[b];
 }
 
-// ─── Stopwatch ───────────────────────────────────────────────
+
 function pad(n) { return String(n).padStart(2, '0'); }
 
 function formatTime(ms) {
@@ -83,7 +77,6 @@ function resetStopwatch() {
   stopwatchEl.textContent = '00:00.00';
 }
 
-// ─── Event Listeners ─────────────────────────────────────────
 btnStartStop.addEventListener('click', () =>
   isRunning ? stopStopwatch() : startStopwatch()
 );
@@ -91,14 +84,12 @@ btnStartStop.addEventListener('click', () =>
 document.getElementById('btn-reset-stopwatch')
   .addEventListener('click', resetStopwatch);
 
-// Reroll  →  new pair + stopwatch reset
 document.getElementById('btn-reroll')
   .addEventListener('click', () => {
     pickTitles();
     resetStopwatch();
   });
 
-// Reset  →  clear titles back to placeholder + stopwatch reset
 document.getElementById('btn-reset')
   .addEventListener('click', () => {
     titleAEl.textContent = '—';
@@ -106,5 +97,4 @@ document.getElementById('btn-reset')
     resetStopwatch();
   });
 
-// ─── Init ────────────────────────────────────────────────────
 loadWordBank();
